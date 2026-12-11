@@ -1,0 +1,202 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(ellipse at 18% 12%, rgb(79 70 229 / 28%), transparent 36%),
+    radial-gradient(ellipse at 85% 88%, rgb(14 165 233 / 18%), transparent 32%),
+    #0b1020;
+  color: #f8fafc;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.calculator {
+  width: min(100%, 25rem);
+  padding: 1.5rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 1.5rem;
+  background: rgb(20 27 47 / 92%);
+  box-shadow: 0 2rem 5rem rgb(0 0 0 / 40%);
+  backdrop-filter: blur(1rem);
+}
+
+.calculator-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.3rem;
+  color: #a5b4fc;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  letter-spacing: -0.04em;
+}
+
+.connection {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #a7f3d0;
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.connection-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 0.7rem rgb(52 211 153 / 65%);
+}
+
+.screen {
+  display: flex;
+  min-height: 8rem;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  padding: 1.1rem;
+  border: 1px solid rgb(255 255 255 / 6%);
+  border-radius: 1rem;
+  background: #0c1222;
+  text-align: right;
+}
+
+.expression {
+  min-height: 1.4rem;
+  margin: 0 0 0.45rem;
+  color: #8490a8;
+  font-size: 0.85rem;
+}
+
+.display {
+  max-width: 100%;
+  overflow: hidden;
+  color: #f8fafc;
+  font-size: clamp(2.3rem, 12vw, 3.2rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.error {
+  margin: 0.5rem 0 0.8rem;
+  color: #fda4af;
+  font-size: 0.78rem;
+}
+
+.status {
+  margin: 0.5rem 0 0.8rem;
+  color: #c4b5fd;
+  font-size: 0.78rem;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.key {
+  min-height: 3.5rem;
+  border: 1px solid rgb(255 255 255 / 7%);
+  border-radius: 0.85rem;
+  background: #252e45;
+  color: #f8fafc;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.15rem;
+  font-weight: 600;
+  transition:
+    background 120ms ease,
+    transform 120ms ease;
+}
+
+.key:hover {
+  background: #323d59;
+}
+
+.key:active {
+  transform: scale(0.96);
+}
+
+.key:focus-visible {
+  outline: 2px solid #a5b4fc;
+  outline-offset: 2px;
+}
+
+.key.utility {
+  background: #31394f;
+  color: #cbd5e1;
+}
+
+.key.operator {
+  background: #272b50;
+  color: #c4b5fd;
+  font-size: 1.35rem;
+}
+
+.key.operator:hover {
+  background: #363b68;
+}
+
+.key.equals {
+  grid-row: span 2;
+  background: #6d5dfc;
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.key.equals:hover {
+  background: #8174ff;
+}
+
+.key:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.key.zero {
+  grid-column: span 2;
+}
+
+.keyboard-hint {
+  margin: 1.1rem 0 0;
+  color: #76819a;
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+@media (max-width: 380px) {
+  .calculator {
+    padding: 1rem;
+  }
+
+  .keypad {
+    gap: 0.5rem;
+  }
+
+  .key {
+    min-height: 3.1rem;
+  }
+}

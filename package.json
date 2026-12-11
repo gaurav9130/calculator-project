@@ -1,10 +1,18 @@
 {
-  "name": "my-app",
+  "name": "miniproject",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "start:easybank": "ng serve easybank",
+    "build:easybank": "ng build easybank",
+    "test:easybank": "ng test easybank",
+    "start:auth": "ng serve auth-portal",
+    "build:auth": "ng build auth-portal",
+    "test:auth": "ng test auth-portal",
+    "start:miniproject": "ng serve miniproject",
+    "build:miniproject": "ng build miniproject",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

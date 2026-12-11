@@ -1,0 +1,53 @@
+<main class="page">
+  <section class="calculator" aria-labelledby="title">
+    <header class="calculator-header">
+      <div>
+        <p class="eyebrow">MiniProject</p>
+        <h1 id="title">Calculator</h1>
+      </div>
+      <span class="connection" aria-label="Calculations run on the connected backend">
+        <span class="connection-dot"></span>
+        API connected
+      </span>
+    </header>
+
+    <div class="screen" aria-live="polite">
+      <p class="expression">{{ expression() || 'Ready for a calculation' }}</p>
+      <output class="display" aria-label="Calculator display">{{ display() }}</output>
+    </div>
+
+    @if (errorMessage()) {
+      <p class="error" role="alert">{{ errorMessage() }}</p>
+    }
+    @if (loading()) {
+      <p class="status" role="status">Calculating…</p>
+    }
+
+    <div class="keypad" aria-label="Calculator keypad">
+      <button class="key utility" type="button" aria-label="Clear" (click)="clear()">AC</button>
+      <button class="key utility" type="button" aria-label="Backspace" (click)="backspace()">⌫</button>
+      <button class="key operator" type="button" aria-label="Divide" (click)="chooseOperator('DIVIDE')">÷</button>
+      <button class="key operator" type="button" aria-label="Multiply" (click)="chooseOperator('MULTIPLY')">×</button>
+
+      <button class="key" type="button" (click)="inputDigit('7')">7</button>
+      <button class="key" type="button" (click)="inputDigit('8')">8</button>
+      <button class="key" type="button" (click)="inputDigit('9')">9</button>
+      <button class="key operator" type="button" aria-label="Subtract" (click)="chooseOperator('SUBTRACT')">−</button>
+
+      <button class="key" type="button" (click)="inputDigit('4')">4</button>
+      <button class="key" type="button" (click)="inputDigit('5')">5</button>
+      <button class="key" type="button" (click)="inputDigit('6')">6</button>
+      <button class="key operator" type="button" aria-label="Add" (click)="chooseOperator('ADD')">+</button>
+
+      <button class="key" type="button" (click)="inputDigit('1')">1</button>
+      <button class="key" type="button" (click)="inputDigit('2')">2</button>
+      <button class="key" type="button" (click)="inputDigit('3')">3</button>
+      <button class="key equals" type="button" aria-label="Calculate" [disabled]="loading()" (click)="calculate()">=</button>
+
+      <button class="key zero" type="button" (click)="inputDigit('0')">0</button>
+      <button class="key" type="button" aria-label="Decimal point" (click)="inputDecimal()">.</button>
+    </div>
+
+    <p class="keyboard-hint">Keyboard supported · Enter to calculate · Esc to clear</p>
+  </section>
+</main>

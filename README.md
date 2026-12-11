@@ -1,4 +1,33 @@
-# MyApp
+# Angular Workspace
+
+## MiniProject Calculator
+
+MiniProject is a full-stack calculator. The Angular frontend sends arithmetic
+requests to the Spring Boot backend; the frontend dev server proxies `/api`
+requests to `http://localhost:8080`.
+
+The Java package is `com.example.miniproject`.
+
+Start the backend from `backend/`:
+
+The backend requires Java 25 (LTS) and Maven 3.9 or newer.
+
+```bash
+mvn spring-boot:run
+```
+
+In another terminal, start the Angular frontend from the workspace root:
+
+```bash
+npm run start:miniproject
+```
+
+Open `http://localhost:4200/` to use the calculator. It supports addition,
+subtraction, multiplication, and division through the `/api/calculate` endpoint.
+The keypad also supports keyboard input; press Enter to calculate and Escape to
+clear.
+
+Build the frontend with `npm run build:miniproject`.
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
 

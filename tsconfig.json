@@ -26,6 +26,21 @@
     },
     {
       "path": "./tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/easybank/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/easybank/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/auth-portal/tsconfig.app.json"
+    },
+    {
+      "path": "./projects/auth-portal/tsconfig.spec.json"
+    },
+    {
+      "path": "./projects/miniproject/tsconfig.app.json"
     }
   ]
 }
